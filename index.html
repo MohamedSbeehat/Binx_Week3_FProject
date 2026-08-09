@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammad Sbeihat Store — Management Dashboard</title>
+    <script>
+        tailwind = {
+            config: {
+                theme: {
+                    extend: {
+                        colors: { brand: { 400: '#38bdf8', 500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1' } }
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100">
+
+    <!-- صفحة تسجيل الدخول (تمت إعادتها هنا) -->
+    <div id="loginPage" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/90 backdrop-blur-sm px-4">
+        <div class="w-full max-w-sm rounded-3xl border border-slate-700 bg-slate-900 p-8 text-center shadow-2xl shadow-black/40">
+            <div class="w-16 h-16 bg-brand-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-lg shadow-brand-900/40">
+                <img src="/photo/logo.svg" alt=" logo">
+            </div>
+            <h2 class="text-2xl font-black text-slate-100 mb-2">Welcome</h2>
+            <p class="mb-6 text-xs font-semibold uppercase tracking-wider text-slate-400">Mohammad Sbeihat Store</p>
+            <input type="text" id="usernameInput" placeholder="User name" autocomplete="username"
+                class="mb-3 w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-3.5 text-center font-bold text-slate-100 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-400/30">
+            <input type="password" placeholder="Password" id="passInput" autocomplete="current-password"
+                class="mb-3 w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-3.5 text-center font-bold text-slate-100 outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-400/30">
+            <button id="loginBtn" class="w-full rounded-xl bg-brand-600 py-3.5 font-black text-white shadow-lg shadow-brand-900/40 transition duration-200 hover:scale-[1.02] hover:bg-brand-500 hover:shadow-brand-500/20">Login</button>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي للموقع -->
+    <div id="mainContent" class="hidden">
+        <nav class="sticky top-0 z-50 border-b border-slate-800 bg-slate-950/90 shadow-sm backdrop-blur-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-600 text-white flex items-center justify-center text-xl shadow-lg shadow-brand-900/40">
+                            <img src="/photo/logo.svg" alt="">
+                        </div>
+                        <h1 class="text-xl font-black text-white">Mohammad Sbeihat Store</h1>
+                    </div>
+                    <div class="hidden md:flex items-center gap-8 font-bold text-sm text-slate-400">
+                        <a href="#home" class="transition hover:text-brand-400">Home</a>
+                        <a href="#features" class="transition hover:text-brand-400">Features</a>
+                        <a href="#dashboard" class="transition hover:text-brand-400">Dashboard</a>
+                        <a href="#calculator-section" class="transition hover:text-brand-400">Calculator</a>
+                        <a href="#notes-section" class="transition hover:text-brand-400">Notes</a>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div id="clock" class="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-extrabold tabular-nums text-brand-400"></div>
+                        <span id="userGreeting" class="hidden text-xs font-bold text-slate-400 sm:block">Guest</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <header id="home" class="pt-16 pb-12 px-4 text-center max-w-4xl mx-auto">
+            <span class="mb-4 inline-block rounded-full border border-brand-500/20 bg-brand-500/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-brand-400">Store Management System</span>
+            <h1 class="mb-4 text-4xl font-black tracking-tight text-slate-100 sm:text-6xl">Welcome to Mohammad Sbeihat Store</h1>
+            <p class="mx-auto max-w-2xl text-base font-semibold text-slate-400 sm:text-lg">Manage products, inventory costs, calculations, and store tasks.</p>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-12">
+
+            <section id="features" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl shadow-sm p-6 border border-indigo-50 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase">Total Items</p>
+                        <h3 id="statTotalItems" class="text-2xl font-black text-gray-800">0</h3>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm p-6 border border-indigo-50 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl"><i class="fa-solid fa-tags"></i></div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase">Categories</p>
+                        <h3 id="statCategories" class="text-2xl font-black text-gray-800">0</h3>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm p-6 border border-indigo-50 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl"><i class="fa-solid fa-wallet"></i></div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase">Store Value</p>
+                        <h3 id="statStoreValue" class="text-2xl font-black text-indigo-600">$0.00</h3>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm p-6 border border-indigo-50 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl"><i class="fa-solid fa-circle-check"></i></div>
+                    <div>
+                        <p class="text-xs font-bold text-gray-400 uppercase">Status</p>
+                        <h3 class="text-2xl font-black text-emerald-600">Active</h3>
+                    </div>
+                </div>
+            </section>
+
+            <div id="dashboard" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <div class="lg:col-span-2 space-y-6">
+
+                    <div class="bg-white rounded-2xl shadow-xl shadow-indigo-100/50 p-6 sm:p-8">
+                        <h2 class="text-2xl font-black text-gray-800 mb-6 flex items-center gap-3">
+                            <span class="bg-indigo-100 text-indigo-600 rounded-xl p-3 text-xl"><i class="fa-solid fa-cart-plus"></i></span>
+                            <span id="formTitle">Add New Product</span>
+                        </h2>
+                        <form id="productForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="sm:col-span-2">
+                                <input type="text" id="title" placeholder="Product Title" required
+                                    class="w-full px-4 py-3.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-400 outline-none font-semibold text-gray-700">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-gray-400 mb-1 uppercase tracking-wider">Price ($)</label>
+                                <input type="number" id="price" placeholder="0.00" step="0.01" min="0" required
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-400 outline-none font-semibold text-gray-700">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-gray-400 mb-1 uppercase tracking-wider">Taxes ($)</label>
+                                <input type="number" id="taxes" placeholder="0.00" step="0.01" min="0"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-400 outline-none font-semibold text-gray-700">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-gray-400 mb-1 uppercase tracking-wider">Ads ($)</label>
+                                <input type="number" id="ads" placeholder="0.00" step="0.01" min="0"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-400 outline-none font-semibold text-gray-700">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-gray-400 mb-1 uppercase tracking-wider">Discount ($)</label>
+                                <input type="number" id="discount" placeholder="0.00" step="0.01" min="0"
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-400 outline-none font-semibold text-gray-700">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-gray-400 mb-1 uppercase tracking-wider">Count</label>
+                                <input type="number" id="count" placeholder="1" min="1" value="1" required
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-400 outline-none font-semibold text-gray-700">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-gray-400 mb-1 uppercase tracking-wider">Category</label>
+                                <select id="category" required
+                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-400 outline-none font-semibold bg-white text-gray-700">
+                                    <option value="">Select Category</option>
+                                    <option value="Action Figures">Action Figures</option>
+                                    <option value="Dolls">Dolls</option>
+                                    <option value="Building Blocks">Building Blocks</option>
+                                    <option value="Board Games">Board Games</option>
+                                    <option value="Puzzles">Puzzles</option>
+                                    <option value="Stuffed Animals">Stuffed Animals</option>
+                                    <option value="Vehicles">Vehicles</option>
+                                    <option value="Educational">Educational</option>
+                                    <option value="Outdoor">Outdoor</option>
+                                    <option value="Arts & Crafts">Arts & Crafts</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2 flex gap-3 pt-3">
+                                <button type="submit" id="submitBtn"
+                                    class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3.5 px-6 rounded-xl transition-all shadow-lg shadow-indigo-200">
+                                    Create Product
+                                </button>
+                                <button type="button" id="cancelEditBtn"
+                                    class="hidden px-6 py-3.5 bg-gray-100 hover:bg-gray-200 text-gray-600 font-extrabold rounded-xl transition-all">
+                                    Cancel
+                                </button>
+                                <button type="button" id="clearAllBtn"
+                                    class="px-6 py-3.5 bg-red-50 hover:bg-red-100 text-red-500 font-extrabold rounded-xl transition-all border border-red-100">
+                                    Clear All
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-700 rounded-2xl shadow-lg shadow-indigo-200/50 p-6 text-white">
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 text-center sm:text-left">
+                            <div>
+                                <p class="text-indigo-200 text-xs font-extrabold uppercase tracking-wider">Subtotal</p>
+                                <p id="subtotal" class="text-xl sm:text-2xl font-black mt-1">$0.00</p>
+                            </div>
+                            <div>
+                                <p class="text-indigo-200 text-xs font-extrabold uppercase tracking-wider">Taxes</p>
+                                <p id="totalTaxes" class="text-xl sm:text-2xl font-black mt-1">$0.00</p>
+                            </div>
+                            <div>
+                                <p class="text-indigo-200 text-xs font-extrabold uppercase tracking-wider">Ads</p>
+                                <p id="totalAds" class="text-xl sm:text-2xl font-black mt-1">$0.00</p>
+                            </div>
+                            <div>
+                                <p class="text-indigo-200 text-xs font-extrabold uppercase tracking-wider">Discount</p>
+                                <p id="totalDiscount" class="text-xl sm:text-2xl font-black mt-1">$0.00</p>
+                            </div>
+                            <div class="col-span-2 sm:col-span-1 bg-white/10 rounded-xl p-3 flex flex-col justify-center">
+                                <p class="text-indigo-200 text-xs font-extrabold uppercase tracking-wider">Grand Total</p>
+                                <p id="grandTotal" class="text-2xl sm:text-3xl font-black mt-1">$0.00</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg shadow-indigo-100/50 p-6">
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="flex-1 relative">
+                                <input type="text" id="searchInput" placeholder="Search products..."
+                                    class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-400 outline-none font-semibold text-gray-700">
+                                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-300"></i>
+                            </div>
+                            <div class="flex bg-gray-100 rounded-xl p-1 self-start">
+                                <button type="button" id="searchTitle" class="search-mode px-5 py-2.5 rounded-lg text-sm font-bold transition-all bg-indigo-600 text-white shadow-sm">Title</button>
+                                <button type="button" id="searchCategory" class="search-mode px-5 py-2.5 rounded-lg text-sm font-bold transition-all text-gray-500 hover:text-gray-700">Category</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg shadow-indigo-100/50 overflow-hidden">
+                        <div class="p-6 pb-3 flex items-center justify-between">
+                            <h2 class="text-xl font-black text-gray-800 flex items-center gap-3">
+                                <span class="bg-emerald-100 text-emerald-600 rounded-xl p-2.5 text-lg"><i class="fa-solid fa-list-check"></i></span>
+                                Products List
+                            </h2>
+                            <span id="productCount" class="text-xs font-extrabold bg-gray-100 text-gray-400 px-3 py-1.5 rounded-full">0 items</span>
+                        </div>
+                        <div id="emptyState" class="px-6 pb-8 text-center">
+                            <div class="py-12">
+                                <i class="fa-solid fa-box-open text-5xl text-gray-200 mb-4"></i>
+                                <p class="text-gray-400 font-extrabold text-lg">No products yet</p>
+                                <p class="text-gray-300 text-sm mt-1">Add your first store product above.</p>
+                            </div>
+                        </div>
+                        <div id="productsList" class="px-6 pb-6 space-y-3 hidden"></div>
+                    </div>
+
+                </div>
+
+                <div class="space-y-6">
+
+                    <!-- Calculator Section -->
+                    <div id="calculator-section" class="bg-white rounded-2xl shadow-lg shadow-indigo-100/50 p-6">
+                        <h2 class="text-xl font-black text-gray-800 mb-4 flex items-center gap-3">
+                            <span class="bg-blue-100 text-blue-600 rounded-xl p-3 text-lg"><i class="fa-solid fa-calculator"></i></span>
+                            Calculator
+                        </h2>
+                        <div class="bg-gray-900 rounded-2xl p-4 mb-4 text-right shadow-inner">
+                            <div id="calcScreen" class="text-3xl font-black text-white tracking-widest overflow-x-auto">0</div>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 mb-4">
+                            <button type="button" onclick="calcClear()" class="p-3 bg-red-50 text-red-500 font-extrabold rounded-xl hover:bg-red-100 transition">C</button>
+                            <button type="button" onclick="calcBack()" class="p-3 bg-amber-50 text-amber-600 font-extrabold rounded-xl hover:bg-amber-100 transition" title="Delete last digit">⌫</button>
+                            <button type="button" onclick="calcAppend('/')" class="p-3 bg-gray-100 text-gray-700 font-extrabold rounded-xl hover:bg-gray-200 transition">÷</button>
+                            <button type="button" onclick="calcAppend('*')" class="p-3 bg-gray-100 text-gray-700 font-extrabold rounded-xl hover:bg-gray-200 transition">×</button>
+                            
+                            <button type="button" onclick="calcAppend('7')" class="p-3 bg-gray-50 text-gray-800 font-extrabold rounded-xl hover:bg-gray-100 transition">7</button>
+                            <button type="button" onclick="calcAppend('8')" class="p-3 bg-gray-50 text-gray-800 font-extrabold rounded-xl hover:bg-gray-100 transition">8</button>
+                            <button type="button" onclick="calcAppend('9')" class="p-3 bg-gray-50 text-gray-800 font-extrabold rounded-xl hover:bg-gray-100 transition">9</button>
+                            <button type="button" onclick="calcAppend('-')" class="p-3 bg-gray-100 text-gray-700 font-extrabold rounded-xl hover:bg-gray-200 transition">-</button>
+                            
+                            <button type="button" onclick="calcAppend('4')" class="p-3 bg-gray-50 text-gray-800 font-extrabold rounded-xl hover:bg-gray-100 transition">4</button>
+                            <button type="button" onclick="calcAppend('5')" class="p-3 bg-gray-50 text-gray-800 font-extrabold rounded-xl hover:bg-gray-100 transition">5</button>
+                            <button type="button" onclick="calcAppend('6')" class="p-3 bg-gray-50 text-gray-800 font-extrabold rounded-xl hover:bg-gray-100 transition">6</button>
+                            <button type="button" onclick="calcAppend('+')" class="p-3 bg-indigo-50 text-indigo-600 font-extrabold rounded-xl hover:bg-indigo-100 transition row-span-2 flex items-center justify-center">+</button>
+                            
+                            <button type="button" onclick="calcAppend('1')" class="p-3 bg-gray-50 text-gray-800 font-extrabold rounded-xl hover:bg-gray-100 transition">1</button>
+                            <button type="button" onclick="calcAppend('2')" class="p-3 bg-gray-50 text-gray-800 font-extrabold rounded-xl hover:bg-gray-100 transition">2</button>
+                            <button type="button" onclick="calcAppend('3')" class="p-3 bg-gray-50 text-gray-800 font-extrabold rounded-xl hover:bg-gray-100 transition">3</button>
+                            
+                            <button type="button" onclick="calcAppend('0')" class="col-span-2 p-3 bg-gray-50 text-gray-800 font-extrabold rounded-xl hover:bg-gray-100 transition">0</button>
+                            <button type="button" onclick="calcAppend('.')" class="p-3 bg-gray-50 text-gray-800 font-extrabold rounded-xl hover:bg-gray-100 transition">.</button>
+                            <button type="button" onclick="calcCompute()" class="p-3 bg-indigo-600 text-white font-extrabold rounded-xl hover:bg-indigo-700 transition flex items-center justify-center shadow-md shadow-indigo-200">=</button>
+                        </div>
+
+                        <!-- Calculator History Section -->
+                        <div class="border-t border-gray-100 pt-4 mt-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Calculation History</span>
+                                <button type="button" onclick="clearCalcHistory()" class="text-xs font-bold text-red-400 hover:text-red-600 transition">Clear History</button>
+                            </div>
+                            <div id="calcHistoryList" class="space-y-1.5 max-h-32 overflow-y-auto text-xs font-semibold text-gray-600">
+                                <p class="text-gray-300 italic text-center py-2">No history yet</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="notes-section" class="bg-white rounded-2xl shadow-lg shadow-yellow-100/50 p-6">
+                        <h2 class="text-xl font-black text-gray-800 mb-5 flex items-center gap-3">
+                            <span class="bg-yellow-100 text-yellow-600 rounded-xl p-3 text-lg"><i class="fa-solid fa-note-sticky"></i></span>
+                            Store Notes
+                        </h2>
+                        <p class="text-xs text-gray-400 font-extrabold mb-4 uppercase tracking-wider">Quick Tasks</p>
+                        <div class="flex gap-2 mb-5">
+                            <input type="text" id="noteInput" placeholder="Add a note..."
+                                class="flex-1 px-3 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-yellow-400 outline-none text-sm font-semibold text-gray-700">
+                            <button type="button" id="addNoteBtn"
+                                class="px-4 py-2.5 bg-yellow-500 hover:bg-yellow-600 text-white font-extrabold rounded-xl transition-all shadow-sm text-sm">
+                                Add
+                            </button>
+                        </div>
+                        <div id="emptyNotes" class="text-center py-6">
+                            <i class="fa-solid fa-clipboard text-4xl text-gray-200 mb-2"></i>
+                            <p class="text-gray-300 text-sm font-bold">No notes yet</p>
+                        </div>
+                        <div id="notesList" class="space-y-2 max-h-[16rem] overflow-y-auto pr-1 hidden"></div>
+                        <div id="notesActions" class="hidden mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <span id="notesCount" class="text-xs font-bold text-gray-400">0 notes</span>
+                            <button type="button" id="clearNotesBtn" class="text-xs font-bold text-red-400 hover:text-red-600 transition-colors">Clear All</button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="bg-white border-t border-indigo-100 py-6 mt-8">
+            <div class="max-w-7xl mx-auto px-4 text-center text-sm text-gray-400 font-bold">
+                Mohammad Sbeihat Store &mdash; Management Dashboard
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
